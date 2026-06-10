@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Generator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#111;
+}
+
+.container{
+    width:420px;
+    background:#1b1b1b;
+    padding:30px;
+    border-radius:16px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+h1{
+    color:#fff;
+    margin-bottom:25px;
+}
+
+.password-box{
+    display:flex;
+    margin-bottom:20px;
+}
+
+.password-box input{
+    flex:1;
+    padding:14px;
+    border:none;
+    outline:none;
+    background:#2a2a2a;
+    color:#fff;
+    font-size:16px;
+    border-radius:10px 0 0 10px;
+}
+
+.password-box button{
+    padding:14px 18px;
+    border:none;
+    cursor:pointer;
+    background:#fff;
+    color:#000;
+    font-weight:bold;
+    border-radius:0 10px 10px 0;
+}
+
+.generate-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#fff;
+    color:#000;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.generate-btn:hover{
+    transform:translateY(-2px);
+}
+
+.note{
+    margin-top:15px;
+    color:#aaa;
+    font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Password Generator</h1>
+
+    <div class="password-box">
+        <input type="text" id="password" readonly>
+        <button onclick="copyPassword()">Copy</button>
+    </div>
+
+    <button class="generate-btn" onclick="generatePassword()">
+        Generate Secure Password
+    </button>
+
+    <p class="note">
+        Minimum 8 characters with uppercase, lowercase, number & symbol.
+    </p>
+</div>
+
+<script>
+const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const lower = "abcdefghijklmnopqrstuvwxyz";
+const numbers = "0123456789";
+const symbols = "!@#$%^&*()_+-=[]{}|;:,.<>?";
+
+function randomChar(str){
+    return str[Math.floor(Math.random() * str.length)];
+}
+
+function generatePassword(){
+    let password = "";
+
+    password += randomChar(upper);
+    password += randomChar(lower);
+    password += randomChar(numbers);
+    password += randomChar(symbols);
+
+    const allChars = upper + lower + numbers + symbols;
+
+    while(password.length < 12){
+        password += randomChar(allChars);
+    }
+
+    password = password
+        .split("")
+        .sort(() => Math.random() - 0.5)
+        .join("");
+
+    document.getElementById("password").value = password;
+}
+
+function copyPassword(){
+    const password = document.getElementById("password").value;
+
+    if(!password) return;
+
+    navigator.clipboard.writeText(password);
+    alert("Password Copied!");
+}
+
+generatePassword();
+</script>
+
+</body>
+</html>
